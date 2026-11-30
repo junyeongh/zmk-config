@@ -1,0 +1,7 @@
+/*
+ * SPDX-License-Identifier: MIT
+ *
+ * The dongle is the central in both dongle setups, so it runs the keymap.
+ * ZMK looks for <shield>.keymap, so reuse the halves' keymap.
+ */
+#include "cornix.keymap"

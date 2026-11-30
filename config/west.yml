@@ -2,21 +2,35 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: caksoylar
-      url-base: https://github.com/caksoylar
+    - name: junyeongh
+      url-base: https://github.com/junyeongh
+    - name: englmaxi
+      url-base: https://github.com/englmaxi
   projects:
-    # Pinned to `main` for now, matching upstream. Upstream's own issue tracker
-    # (hitsmaxft/zmk-keyboard-cornix #18, #21, #26) shows this repeatedly broke builds
-    # when ZMK's main branch shifted under it - consider pinning to a specific tagged
-    # ZMK release once this firmware is stable, and bumping deliberately.
+    # Tracks `main`. Upstream cornix's issue tracker (hitsmaxft/zmk-keyboard-cornix
+    # #18, #21, #26) shows builds breaking when ZMK main moved; pin to a commit once
+    # this firmware is stable, and bump deliberately.
     - name: zmk
       remote: zmkfirmware
       revision: main
       clone-depth: 1
       import:
         file: app/west.yml
-    - name: zmk-rgbled-widget
-      remote: caksoylar
+    # Cornix hardware: e73_2g4m08s1c board, cornix_left/right and cornix_dongle
+    # shields, indicator LED code. Local builds skip this download and use the
+    # sibling clone instead:
+    #   west config manifest.group-filter -- -local-modules
+    #   west build ... -- -DZMK_EXTRA_MODULES=<abs path>/zmk-config-cornix
+    - name: zmk-config-cornix
+      remote: junyeongh
+      revision: refactor
+      path: modules/zmk/zmk-config-cornix
+      groups:
+        - local-modules
+    # dongle_display shield for the OLED dongle
+    - name: zmk-dongle-display
+      remote: englmaxi
       revision: main
+      path: modules/zmk/zmk-dongle-display
   self:
-    path: zmk-config
+    path: config

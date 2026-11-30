@@ -8,3 +8,11 @@ build
 firmware
 zmk/
 .zmk/
+
+# west workspace (west init -l config)
+.venv/
+zephyr/
+modules/
+optional/
+bootloader/
+tools/
