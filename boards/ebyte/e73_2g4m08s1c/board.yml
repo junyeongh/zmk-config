@@ -1,0 +1,7 @@
+board:
+  name: e73_2g4m08s1c
+  vendor: ebyte
+  socs:
+    - name: nrf52840
+      variants:
+        - name: zmk

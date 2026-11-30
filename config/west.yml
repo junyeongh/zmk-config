@@ -1,0 +1,22 @@
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: caksoylar
+      url-base: https://github.com/caksoylar
+  projects:
+    # Pinned to `main` for now, matching upstream. Upstream's own issue tracker
+    # (hitsmaxft/zmk-keyboard-cornix #18, #21, #26) shows this repeatedly broke builds
+    # when ZMK's main branch shifted under it - consider pinning to a specific tagged
+    # ZMK release once this firmware is stable, and bumping deliberately.
+    - name: zmk
+      remote: zmkfirmware
+      revision: main
+      clone-depth: 1
+      import:
+        file: app/west.yml
+    - name: zmk-rgbled-widget
+      remote: caksoylar
+      revision: main
+  self:
+    path: zmk-config

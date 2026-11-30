@@ -1,0 +1,14 @@
+file_format: "1"
+id: cornix
+name: Cornix
+type: shield
+url: https://github.com/hitsmaxft/zmk-keyboard-cornix
+requires: []
+features:
+  - keys
+  - encoder
+  - underglow
+  - studio
+siblings:
+  - cornix_left
+  - cornix_right

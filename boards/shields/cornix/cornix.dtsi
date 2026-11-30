@@ -1,0 +1,40 @@
+/*
+ * SPDX-License-Identifier: MIT
+ *
+ * Shared devicetree for both Cornix halves. Anything here is true for cornix_left AND
+ * cornix_right; per-side GPIO wiring (kscan row/col pins, WS2812 data pin, EXT_POWER
+ * pin) lives in cornix_left.overlay / cornix_right.overlay instead.
+ */
+
+#include "cornix-layouts.dtsi"
+#include "cornix-sensors.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &layout_50;
+        zmk,battery = &vbatt;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+    };
+
+    soft_off_wakers {
+        compatible = "zmk,soft-off-wakeup-sources";
+        wakeup-sources = <&kscan0>;
+    };
+
+    /*
+     * Divider is on the Cornix PCB (not the E73 module), but it's the same circuit on
+     * both halves, so it's kept here rather than duplicated per-side.
+     */
+    vbatt: vbatt {
+        compatible = "zmk,battery-voltage-divider";
+        io-channels = <&adc 3>;
+        output-ohms = <2000000>;
+        full-ohms = <(2000000 + 806000)>;
+    };
+};

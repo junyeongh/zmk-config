@@ -1,0 +1,10 @@
+.env
+.direnv
+result
+.envrc
+.west
+.build
+build
+firmware
+zmk/
+.zmk/

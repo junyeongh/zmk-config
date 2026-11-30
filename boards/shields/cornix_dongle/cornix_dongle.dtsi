@@ -1,0 +1,25 @@
+/*
+ * SPDX-License-Identifier: MIT
+ *
+ * The dongle has no physical matrix or encoders of its own - it's a ZMK split central
+ * that just aggregates input from the two Cornix halves over BLE. It still needs the
+ * physical layout (for ZMK Studio) and the encoder phandles (for sensor-bindings
+ * indexing in the keymap).
+ */
+
+#include "../cornix/cornix-layouts.dtsi"
+#include "../cornix/cornix-sensors.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+        zmk,physical-layout = &layout_50;
+    };
+
+    mock_kscan: kscan_0 {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};
